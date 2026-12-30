@@ -26,6 +26,20 @@ describe('Booking API safety', () => {
     assert.equal((await post(JSON.stringify({...valid, roomId: 9999}))).status, 400);
   });
 
+  it('rejects whitespace-only owner with 400', async () => {
+    assert.equal((await post(JSON.stringify({...valid, owner: '   '}))).status, 400);
+  });
+
+  it('rejects whitespace-only title with 400', async () => {
+    assert.equal((await post(JSON.stringify({...valid, title: ' \t\n '}))).status, 400);
+  });
+
+  it('rejects non-existent calendar dates with 400', async () => {
+    assert.equal((await post(JSON.stringify({...valid, date: '2030-02-31'}))).status, 400);
+    assert.equal((await post(JSON.stringify({...valid, date: '2026-02-29'}))).status, 400);
+    assert.equal((await post(JSON.stringify({...valid, date: '2030-04-31'}))).status, 400);
+  });
+
   it('moves a booking to a free time', async () => {
     assert.equal((await post(JSON.stringify({...valid, date: '2030-05-07'}))).status, 201);
     const list = (await server.api('/api/bookings')).body;

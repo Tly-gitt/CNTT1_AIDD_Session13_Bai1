@@ -1,0 +1,6 @@
+1. Phong khong ton tai (roomId: 9999) => HTTP 400 | {"error":"Thông tin chưa hợp lệ"}
+2a. Ten chi gom dau cach (owner: spaces) => HTTP 400 | {"error":"Thông tin chưa hợp lệ"}
+2b. Noi dung chi gom dau cach (title: spaces) => HTTP 400 | {"error":"Thông tin chưa hợp lệ"}
+3. Ngay khong ton tai (2030-02-31) => HTTP 400 | {"error":"Thông tin chưa hợp lệ"}
+4a. Dat lich hop le truoc de test trung gio => HTTP 201 | {"ok":true}
+4b. Dat trung gio trong cung phong => HTTP 409 | {"error":"Phòng đã có người đặt trong giờ này"}
